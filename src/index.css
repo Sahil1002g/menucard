@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-script: "Great Vibes", "Playfair Display", cursive;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #0F0C09;
+  --color-obsidian-light: #1D1813;
+  --color-ivory: #FAF6EE;
+  --color-ivory-deep: #F0E9DB;
+  --color-charcoal: #1E1A16;
+  --color-muted: #5C5347;
+  --color-forest: #1E1A16;
+  --color-forest-dark: #0F0C09;
+  --color-gold: #D4A857;
+  --color-gold-light: #F0D594;
+  --color-gold-dark: #9E7630;
+  --color-terracotta: #C05A2B;
+  --color-veg: #2E7D32;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #0D0A08;
+  font-family: var(--font-body);
+  color: var(--color-charcoal);
+}
+
+/* Candlelit dark obsidian leather backdrop */
+.table-backdrop {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(58, 43, 27, 0.55) 0%, rgba(16, 13, 10, 0.96) 64%, #080605 100%);
+  position: relative;
+}
+
+.table-backdrop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+}
+
+/* Warm ivory cotton paper surface for inside menu pages */
+.paper-surface {
+  background-color: #FAF6EE;
+  background-image:
+    radial-gradient(ellipse at top left, rgba(255, 253, 248, 0.9), transparent 58%),
+    radial-gradient(ellipse at bottom right, rgba(224, 211, 186, 0.45), transparent 65%),
+    url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Rich matte black leather texture for front & back covers */
+.cover-surface {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(212, 168, 87, 0.12), transparent 55%),
+    linear-gradient(175deg, #161310 0%, #0E0B09 55%, #090706 100%);
+  position: relative;
+}
+
+.cover-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leather'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%235a4b38' surfaceScale='1.4'%3E%3CfeDistantLight azimuth='45' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23leather)' opacity='0.45'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Luminous metallic antique gold text gradient */
+.gold-foil-text {
+  background: linear-gradient(
+    180deg,
+    #F7E3AF 0%,
+    #E0B866 42%,
+    #C49342 75%,
+    #E8C67D 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Visible center spine shadows */
+.page-spine-left {
+  box-shadow: inset -26px 0 34px -20px rgba(15, 12, 9, 0.26);
+}
+
+.page-spine-right {
+  box-shadow: inset 26px 0 34px -20px rgba(15, 12, 9, 0.26);
+}
+
+/* Highlight pulse when navigating to a dish from search */
+@keyframes dishPulse {
+  0%, 100% {
+    background-color: rgba(212, 168, 87, 0.16);
+    box-shadow: 0 0 0 2px rgba(212, 168, 87, 0.55);
+  }
+  50% {
+    background-color: rgba(192, 90, 43, 0.20);
+    box-shadow: 0 0 0 4px rgba(192, 90, 43, 0.28);
+  }
+}
+
+.dish-highlighted {
+  animation: dishPulse 1.5s ease-in-out 3;
+  border-radius: 6px;
+}
+
+/* StPageFlip outer shadow */
+.stf__parent {
+  margin: 0 auto;
+}
+
+.stf__block {
+  filter: drop-shadow(0 28px 48px rgba(0, 0, 0, 0.72));
+}
+
+/* Scrollbar for overlays only (never inside menu pages) */
+.overlay-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.overlay-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.overlay-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 168, 87, 0.45);
+  border-radius: 999px;
+}
