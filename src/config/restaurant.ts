@@ -17,7 +17,9 @@ export interface RestaurantConfig {
   address: string;
   phone: string;
   instagram: string;
+  instagramUrl: string;
   hours: string;
+  reviewUrl: string;
   qrNote: string;
 }
 
@@ -51,9 +53,11 @@ export const restaurantConfig: RestaurantConfig = {
     'We use pure vanaspati oil for all preparations.',
     'All types of party orders accepted.',
   ],
-  address: '[ADD FULL ADDRESS]',
-  phone: '[ADD PHONE NUMBER]',
-  instagram: '[ADD INSTAGRAM HANDLE]',
-  hours: '[ADD OPENING HOURS]',
-  qrNote: '[ADD QR CODE]',
+  address: 'Jatra Hotel, Link Road, near Canal, Nandur Naka, Nashik, Maharashtra 422003',
+  phone: '9623227914',
+  instagram: '@hotelpavitram',
+  instagramUrl: 'https://www.instagram.com/hotelpavitram/',
+  hours: 'Open 8.00AM · Closes 11:30 PM',
+  reviewUrl: 'https://g.page/r/CS9CeZcpL_ArEBM/review',
+  qrNote: 'Scan or Tap to Review Us',
 };

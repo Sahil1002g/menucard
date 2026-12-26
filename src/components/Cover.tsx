@@ -59,16 +59,15 @@ export const Cover = React.forwardRef<HTMLDivElement, CoverProps>(({ onOpenMenu 
     >
       {/* Full-bleed dark-moody hero photograph blended seamlessly into leather top */}
       {!heroError && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src={coverImagePath}
             alt="Hotel Pavitram Signature Dish"
             onError={() => setHeroError(true)}
             className="h-full w-full object-cover object-center opacity-95"
           />
-          {/* Smooth vignette fade upward into obsidian leather */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0E0B09] via-[#0E0B09]/30 to-[#090706]/85" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#090706]/95 via-transparent to-transparent" />
+          {/* Subtle top & bottom vignettes so gold typography pops crisply */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0E0B09]/75 via-transparent to-[#090706]/85" />
         </div>
       )}
 
